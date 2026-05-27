@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asset Library - 团队素材库</title>
+    <style>
+        :root {
+            --bg-primary: #f5f5f7;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #fbfbfd;
+            --text-primary: #1d1d1f;
+            --text-secondary: #86868b;
+            --accent: #0071e3;
+            --accent-hover: #0077ed;
+            --border: rgba(0, 0, 0, 0.08);
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.47059;
+            font-weight: 400;
+            letter-spacing: -0.022em;
+            overflow-x: hidden;
+        }
+
+        .top-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: saturate(180%) blur(20px);
+            -webkit-backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid var(--border);
+            z-index: 1000;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 24px;
+        }
+
+        .logo {
+            font-size: 21px;
+            font-weight: 600;
+            letter-spacing: -0.021em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, #0071e3, #42a5f5);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 14px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .main-container {
+            display: flex;
+            margin-top: 52px;
+            height: calc(100vh - 52px);
+        }
+
+        .sidebar {
+            width: 260px;
+            background: var(--bg-secondary);
+            border-right: 1px solid var(--border);
+            padding: 20px 16px;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .share-info {
+            background: linear-gradient(135deg, rgba(0, 113, 227, 0.08), rgba(0, 113, 227, 0.04));
+            border: 1px solid rgba(0, 113, 227, 0.15);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 16px;
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .share-info strong {
+            color: var(--accent);
+            display: block;
+            margin-bottom: 4px;
+            font-size: 13px;
+        }
+
+        .upload-area {
+            border: 2px dashed #d2d2d7;
+            border-radius: var(--radius-md);
+            padding: 24px 16px;
+            text-align: center;
+            margin-bottom: 24px;
+            transition: var(--transition);
+            cursor: pointer;
+            background: var(--bg-tertiary);
+        }
+
+        .upload-area:hover, .upload-area.drag-over {
+            border-color: var(--accent);
+            background: rgba(0, 113, 227, 0.04);
+        }
+
+        .upload-icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            opacity: 0.6;
+        }
+
+        .upload-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .upload-hint {
+            font-size: 12px;
+            color: #a1a1a6;
+        }
+
+        .upload-input {
+            display: none;
+        }
+
+        .section-title {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin: 16px 0 8px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .add-category-btn {
+            width: 24px;
+            height: 24px;
+            border-radius: 6px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            line-height: 1;
+            transition: var(--transition);
+        }
+
+        .add-category-btn:hover {
+            background: var(--bg-primary);
+            color: var(--accent);
+        }
+
+        .category-list {
+            list-style: none;
+        }
+
+        .category-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 8px 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 2px;
+            font-size: 14px;
+            position: relative;
+        }
+
+        .category-item:hover {
+            background: var(--bg-primary);
+        }
+
+        .category-item.active {
+            background: rgba(0, 113, 227, 0.1);
+            color: var(--accent);
+            font-weight: 500;
+        }
+
+        .category-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .category-icon {
+            font-size: 16px;
+            opacity: 0.8;
+        }
+
+        .category-count {
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: var(--bg-primary);
+            padding: 2px 6px;
+            border-radius: 10px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .category-actions {
+            display: none;
+            gap: 4px;
+        }
+
+        .category-item:hover .category-actions {
+            display: flex;
+        }
+
+        .icon-btn {
+            width: 24px;
+            height: 24px;
+            border: none;
+            background: transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            color: var(--text-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .icon-btn:hover {
+            background: rgba(0, 0, 0, 0.06);
+            color: var(--text-primary);
+        }
+
+        .content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .toolbar {
+            padding: 16px 24px;
+            background: var(--bg-secondary);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            justify-content: space-between;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1;
+            max-width: 400px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 16px 10px 36px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: var(--bg-tertiary);
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent);
+            background: var(--bg-secondary);
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .view-options {
+            display: flex;
+            gap: 8px;
+        }
+
+        .view-btn {
+            padding: 8px 16px;
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            border-radius: var(--radius-sm);
+            font-size: 13px;
+            cursor: pointer;
+            transition: var(--transition);
+            color: var(--text-secondary);
+            font-family: inherit;
+        }
+
+        .view-btn:hover {
+            background: var(--bg-primary);
+        }
+
+        .view-btn.primary {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .view-btn.primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .gallery {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 20px;
+        }
+
+        .image-card {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            border: 1px solid transparent;
+            user-select: none;
+        }
+
+        .image-card:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+            border-color: var(--border);
+        }
+
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 75%;
+            background: var(--bg-tertiary);
+            overflow: hidden;
+        }
+
+        .image-wrapper img {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+        }
+
+        .image-card:hover .image-wrapper img {
+            transform: scale(1.05);
+        }
+
+        .image-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0);
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .image-card:hover .image-overlay {
+            background: rgba(0, 0, 0, 0.3);
+            opacity: 1;
+        }
+
+        .copy-hint {
+            color: white;
+            font-size: 14px;
+            font-weight: 500;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .image-info {
+            padding: 12px;
+        }
+
+        .image-name {
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 4px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            cursor: text;
+            padding: 2px 4px;
+            border-radius: 4px;
+            margin: -2px -4px;
+            transition: var(--transition);
+        }
+
+        .image-name:hover {
+            background: var(--bg-primary);
+        }
+
+        .image-name[contenteditable="true"] {
+            background: white;
+            outline: 2px solid var(--accent);
+            white-space: normal;
+        }
+
+        .image-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .image-category-tag {
+            background: var(--bg-primary);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 11px;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .image-category-tag:hover {
+            background: rgba(0, 113, 227, 0.1);
+            color: var(--accent);
+        }
+
+        .hover-preview {
+            position: fixed;
+            z-index: 1500;
+            pointer-events: none;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+            background: var(--bg-secondary);
+            opacity: 0;
+            transform: scale(0.9) translateY(10px);
+            transition: opacity 0.2s ease, transform 0.2s ease;
+            max-width: 400px;
+            max-height: 400px;
+        }
+
+        .hover-preview.visible {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+
+        .hover-preview img {
+            max-width: 400px;
+            max-height: 400px;
+            display: block;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius-xl);
+            font-size: 14px;
+            z-index: 3000;
+            opacity: 0;
+            transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            backdrop-filter: blur(20px);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            transform: translateX(-50%) translateY(0);
+            opacity: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: var(--text-secondary);
+        }
+
+        .empty-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .empty-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .empty-desc {
+            font-size: 14px;
+        }
+
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            z-index: 2500;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            width: 420px;
+            max-width: 90vw;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.9);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .modal-overlay.active .modal {
+            transform: scale(1);
+        }
+
+        .modal-header {
+            padding: 20px 24px 0;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-body {
+            padding: 20px 24px;
+        }
+
+        .modal-footer {
+            padding: 16px 24px;
+            background: var(--bg-tertiary);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 14px;
+            outline: none;
+            transition: var(--transition);
+            font-family: inherit;
+        }
+
+        .form-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(0, 113, 227, 0.1);
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--bg-secondary);
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: var(--transition);
+            color: var(--text-primary);
+        }
+
+        .btn:hover {
+            background: var(--bg-primary);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+
+        .btn-danger {
+            color: #ff3b30;
+            border-color: #ff3b30;
+        }
+
+        .btn-danger:hover {
+            background: rgba(255, 59, 48, 0.1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 0, 0, 0.15);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 0, 0, 0.25);
+        }
+
+        .image-card.selected {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(0, 113, 227, 0.2);
+        }
+
+        .selection-bar {
+            position: fixed;
+            bottom: 24px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: rgba(29, 29, 31, 0.95);
+            color: white;
+            padding: 12px 24px;
+            border-radius: var(--radius-xl);
+            z-index: 1500;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            backdrop-filter: blur(20px);
+            transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .selection-bar.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        .selection-count {
+            font-weight: 600;
+        }
+
+        .selection-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .selection-btn {
+            padding: 6px 12px;
+            border-radius: 6px;
+            border: none;
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .selection-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                width: 200px;
+            }
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 12px;
+            }
+        }
+
+        .category-picker-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(8px);
+            z-index: 2600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+        }
+
+        .category-picker-overlay.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .category-picker {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            width: 320px;
+            max-width: 90vw;
+            box-shadow: var(--shadow-lg);
+            transform: scale(0.92) translateY(20px);
+            transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .category-picker-overlay.active .category-picker {
+            transform: scale(1) translateY(0);
+        }
+
+        .category-picker-header {
+            padding: 20px 20px 0;
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .category-picker-list {
+            padding: 12px;
+            max-height: 320px;
+            overflow-y: auto;
+        }
+
+        .category-picker-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+
+        .category-picker-item:hover {
+            background: var(--bg-primary);
+        }
+
+        .category-picker-item .picker-icon {
+            font-size: 20px;
+        }
+
+        .category-picker-footer {
+            padding: 12px 16px;
+            background: var(--bg-tertiary);
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .copy-flash {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 16px 32px;
+            border-radius: var(--radius-xl);
+            font-size: 16px;
+            font-weight: 500;
+            z-index: 4000;
+            opacity: 0;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+            pointer-events: none;
+            backdrop-filter: blur(20px);
+        }
+
+        .copy-flash.show {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1);
+        }
+    </style>
+</head>
+<body>
+    <header class="top-bar">
+        <div class="logo">
+            <div class="logo-icon">◆</div>
+            <span>Asset Library</span>
+        </div>
+        <div class="user-info">
+            <span>团队共享空间</span>
+            <div class="avatar">T</div>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div class="share-info">
+                <strong>💡 分享给同事</strong>
+                将本网页文件（.html）通过邮件/微信/钉钉发送给同事，同事用浏览器打开即可使用。所有数据保存在浏览器本地，刷新不丢失。
+            </div>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">↑</div>
+                <div class="upload-text">点击或拖拽上传</div>
+                <div class="upload-hint">支持批量上传</div>
+                <input type="file" class="upload-input" id="fileInput" multiple accept="image/*">
+            </div>
+
+            <div class="section-title">
+                分类
+                <button class="add-category-btn" id="addCategoryBtn" title="新建分类">+</button>
+            </div>
+            <ul class="category-list" id="categoryList"></ul>
+        </aside>
+
+        <main class="content">
+            <div class="toolbar">
+                <div class="search-box">
+                    <span class="search-icon">⌕</span>
+                    <input type="text" id="searchInput" placeholder="搜索图片名称...">
+                </div>
+                <div class="view-options">
+                    <button class="view-btn" id="selectModeBtn">批量选择</button>
+                    <button class="view-btn primary" id="uploadBtn">上传图片</button>
+                </div>
+            </div>
+
+            <div class="gallery" id="gallery">
+                <div class="gallery-grid" id="galleryGrid"></div>
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">🖼</div>
+                    <div class="empty-title">暂无图片</div>
+                    <div class="empty-desc">拖拽或点击上传按钮添加图片素材</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div class="hover-preview" id="hoverPreview">
+        <img src="" alt="">
+    </div>
+
+    <div class="toast" id="toast">
+        <span id="toastIcon">✓</span>
+        <span id="toastMessage">操作成功</span>
+    </div>
+
+    <div class="copy-flash" id="copyFlash">📋 已复制到剪贴板</div>
+
+    <div class="modal-overlay" id="categoryModal">
+        <div class="modal">
+            <div class="modal-header" id="categoryModalTitle">新建分类</div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">分类名称</label>
+                    <input type="text" class="form-input" id="categoryNameInput" placeholder="输入分类名称">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="categoryModalCancel">取消</button>
+                <button class="btn btn-primary" id="categoryModalConfirm">确定</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal">
+            <div class="modal-header">确认删除</div>
+            <div class="modal-body">
+                <p style="font-size: 14px; color: var(--text-secondary); line-height: 1.5;">
+                    确定要删除分类 "<span id="deleteCategoryName"></span>" 吗？该分类下的图片将被移至"未分类"。
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn" id="deleteModalCancel">取消</button>
+                <button class="btn btn-danger" id="deleteModalConfirm">删除</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="category-picker-overlay" id="categoryPickerOverlay">
+        <div class="category-picker">
+            <div class="category-picker-header">选择分类</div>
+            <div class="category-picker-list" id="categoryPickerList"></div>
+            <div class="category-picker-footer">
+                <button class="btn" id="categoryPickerCancel">取消</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="selection-bar" id="selectionBar">
+        <span class="selection-count">已选择 <span id="selectionCount">0</span> 项</span>
+        <div class="selection-actions">
+            <button class="selection-btn" id="batchMoveBtn">移动分类</button>
+            <button class="selection-btn" id="batchDeleteBtn">删除</button>
+            <button class="selection-btn" id="batchCancelBtn">取消</button>
+        </div>
+    </div>
+
+    <script>
+        const DB_NAME = 'AssetLibraryDB';
+        const DB_VERSION = 1;
+        const STORE_META = 'imageMeta';
+        const STORE_BLOBS = 'imageBlobs';
+
+        let db = null;
+        let images = [];
+        let categories = [
+            { id: 'uncategorized', name: '未分类', icon: '📄' },
+            { id: 'design', name: '设计素材', icon: '🎨' },
+            { id: 'photo', name: '摄影作品', icon: '📷' },
+            { id: 'icon', name: '图标', icon: '🎯' }
+        ];
+        
+        let currentCategory = 'all';
+        let searchQuery = '';
+        let selectMode = false;
+        let selectedImages = new Set();
+        let editingCategory = null;
+        let hoverTimer = null;
+        let pendingImageId = null;
+
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const galleryGrid = document.getElementById('galleryGrid');
+        const emptyState = document.getElementById('emptyState');
+        const categoryList = document.getElementById('categoryList');
+        const searchInput = document.getElementById('searchInput');
+        const hoverPreview = document.getElementById('hoverPreview');
+        const toast = document.getElementById('toast');
+        const categoryModal = document.getElementById('categoryModal');
+        const deleteModal = document.getElementById('deleteModal');
+        const selectionBar = document.getElementById('selectionBar');
+        const copyFlash = document.getElementById('copyFlash');
+        const categoryPickerOverlay = document.getElementById('categoryPickerOverlay');
+        const categoryPickerList = document.getElementById('categoryPickerList');
+
+        function openDB() {
+            return new Promise((resolve, reject) => {
+                const req = indexedDB.open(DB_NAME, DB_VERSION);
+                req.onerror = () => reject(req.error);
+                req.onsuccess = () => { db = req.result; resolve(); };
+                req.onupgradeneeded = (e) => {
+                    const db = e.target.result;
+                    if (!db.objectStoreNames.contains(STORE_META)) {
+                        db.createObjectStore(STORE_META, { keyPath: 'id' });
+                    }
+                    if (!db.objectStoreNames.contains(STORE_BLOBS)) {
+                        db.createObjectStore(STORE_BLOBS, { keyPath: 'id' });
+                    }
+                };
+            });
+        }
+
+        function getAllImageMeta() {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_META, 'readonly');
+                const store = tx.objectStore(STORE_META);
+                const req = store.getAll();
+                req.onsuccess = () => resolve(req.result);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function getImageBlob(id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction(STORE_BLOBS, 'readonly');
+                const store = tx.objectStore(STORE_BLOBS);
+                const req = store.get(id);
+                req.onsuccess = () => resolve(req.result?.blob);
+                req.onerror = () => reject(req.error);
+            });
+        }
+
+        function saveImage(image, blob) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([STORE_META, STORE_BLOBS], 'readwrite');
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+
+                const metaStore = tx.objectStore(STORE_META);
+                metaStore.put({
+                    id: image.id, name: image.name, category: image.category,
+                    size: image.size, date: image.date, type: image.type
+                });
+
+                const blobStore = tx.objectStore(STORE_BLOBS);
+                blobStore.put({ id: image.id, blob });
+            });
+        }
+
+        function deleteImage(id) {
+            return new Promise((resolve, reject) => {
+                const tx = db.transaction([STORE_META, STORE_BLOBS], 'readwrite');
+                tx.oncomplete = () => resolve();
+                tx.onerror = () => reject(tx.error);
+
+                tx.objectStore(STORE_META).delete(id);
+                tx.objectStore(STORE_BLOBS).delete(id);
+            });
+        }
+
+        function saveCategories() {
+            localStorage.setItem('categories', JSON.stringify(categories));
+        }
+
+        function loadCategories() {
+            const saved = localStorage.getItem('categories');
+            if (saved) categories = JSON.parse(saved);
+        }
+
+        async function init() {
+            await openDB();
+            loadCategories();
+            const metaList = await getAllImageMeta();
+
+            images = [];
+            for (const meta of metaList) {
+                const blob = await getImageBlob(meta.id);
+                if (blob) {
+                    const src = URL.createObjectURL(blob);
+                    images.push({ ...meta, src });
+                }
+            }
+
+            renderCategories();
+            renderGallery();
+            setupEventListeners();
+            updateCounts();
+        }
+
+        function generateId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2, 9);
+        }
+
+        function formatSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        function showToast(message, icon = '✓') {
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMessage').textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2500);
+        }
+
+        function showCopyFlash() {
+            copyFlash.classList.add('show');
+            setTimeout(() => copyFlash.classList.remove('show'), 1200);
+        }
+
+        async function handleFiles(files) {
+            const fileArray = Array.from(files).filter(f => f.type.startsWith('image/'));
+            if (fileArray.length === 0) return;
+
+            for (const file of fileArray) {
+                const image = {
+                    id: generateId(),
+                    name: file.name.replace(/\.[^/.]+$/, ""),
+                    category: currentCategory === 'all' ? 'uncategorized' : currentCategory,
+                    size: file.size,
+                    date: new Date().toISOString(),
+                    type: file.type
+                };
+                await saveImage(image, file);
+                image.src = URL.createObjectURL(file);
+                images.push(image);
+            }
+
+            renderGallery();
+            updateCounts();
+            showToast(`成功上传 ${fileArray.length} 张图片`);
+        }
+
+        async function copyImageToClipboard(src) {
+            try {
+                const response = await fetch(src);
+                const blob = await response.blob();
+                const item = new ClipboardItem({ [blob.type]: blob });
+                await navigator.clipboard.write([item]);
+                showCopyFlash();
+            } catch (err) {
+                console.error('复制失败:', err);
+                try {
+                    await navigator.clipboard.writeText(src);
+                    showToast('已复制链接（浏览器限制无法直接复制图片）', '⚠');
+                } catch (e) {
+                    showToast('复制失败，请手动保存', '✕');
+                }
+            }
+        }
+
+        function renderCategories() {
+            const allCount = images.length;
+            let html = `
+                <li class="category-item ${currentCategory === 'all' ? 'active' : ''}" data-category="all">
+                    <span class="category-name">
+                        <span class="category-icon">⊞</span>
+                        全部图片
+                    </span>
+                    <span class="category-count">${allCount}</span>
+                </li>
+            `;
+
+            categories.forEach(cat => {
+                const count = images.filter(img => img.category === cat.id).length;
+                html += `
+                    <li class="category-item ${currentCategory === cat.id ? 'active' : ''}" data-category="${cat.id}">
+                        <span class="category-name">
+                            <span class="category-icon">${cat.icon || '📁'}</span>
+                            <span class="cat-text">${cat.name}</span>
+                        </span>
+                        <div class="category-actions">
+                            <button class="icon-btn edit-cat" data-id="${cat.id}" title="重命名">✎</button>
+                            <button class="icon-btn delete-cat" data-id="${cat.id}" title="删除">✕</button>
+                        </div>
+                        <span class="category-count">${count}</span>
+                    </li>
+                `;
+            });
+
+            categoryList.innerHTML = html;
+
+            categoryList.querySelectorAll('.category-item').forEach(item => {
+                item.addEventListener('click', (e) => {
+                    if (e.target.closest('.icon-btn')) return;
+                    currentCategory = item.dataset.category;
+                    renderCategories();
+                    renderGallery();
+                });
+            });
+
+            categoryList.querySelectorAll('.edit-cat').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const cat = categories.find(c => c.id === btn.dataset.id);
+                    if (cat) {
+                        editingCategory = cat.id;
+                        document.getElementById('categoryModalTitle').textContent = '重命名分类';
+                        document.getElementById('categoryNameInput').value = cat.name;
+                        categoryModal.classList.add('active');
+                    }
+                });
+            });
+
+            categoryList.querySelectorAll('.delete-cat').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    const cat = categories.find(c => c.id === btn.dataset.id);
+                    if (cat) {
+                        document.getElementById('deleteCategoryName').textContent = cat.name;
+                        editingCategory = cat.id;
+                        deleteModal.classList.add('active');
+                    }
+                });
+            });
+        }
+
+        function renderGallery() {
+            let filtered = images;
+
+            if (currentCategory !== 'all') {
+                filtered = filtered.filter(img => img.category === currentCategory);
+            }
+
+            if (searchQuery) {
+                const query = searchQuery.toLowerCase();
+                filtered = filtered.filter(img => 
+                    img.name.toLowerCase().includes(query) ||
+                    categories.find(c => c.id === img.category)?.name.toLowerCase().includes(query)
+                );
+            }
+
+            if (filtered.length === 0) {
+                galleryGrid.style.display = 'none';
+                emptyState.style.display = 'block';
+                return;
+            }
+
+            galleryGrid.style.display = 'grid';
+            emptyState.style.display = 'none';
+
+            galleryGrid.innerHTML = filtered.map(img => {
+                const cat = categories.find(c => c.id === img.category);
+                const catName = cat ? cat.name : '未分类';
+                const isSelected = selectedImages.has(img.id);
+                
+                return `
+                    <div class="image-card ${isSelected ? 'selected' : ''}" data-id="${img.id}">
+                        <div class="image-wrapper">
+                            <img src="${img.src}" alt="${img.name}" loading="lazy">
+                            <div class="image-overlay">
+                                <span class="copy-hint">📋 点击复制</span>
+                            </div>
+                        </div>
+                        <div class="image-info">
+                            <div class="image-name" data-id="${img.id}" title="点击重命名">${img.name}</div>
+                            <div class="image-meta">
+                                <span class="image-category-tag" data-id="${img.id}">${catName}</span>
+                                <span>${formatSize(img.size)}</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            bindImageEvents();
+        }
+
+        function bindImageEvents() {
+            document.querySelectorAll('.image-card').forEach(card => {
+                const img = images.find(i => i.id === card.dataset.id);
+                if (!img) return;
+
+                card.addEventListener('mouseenter', (e) => {
+                    hoverTimer = setTimeout(() => {
+                        showHoverPreview(img.src, e);
+                    }, 1000);
+                });
+
+                card.addEventListener('mouseleave', () => {
+                    clearTimeout(hoverTimer);
+                    hideHoverPreview();
+                });
+
+                card.addEventListener('mousemove', (e) => {
+                    if (hoverPreview.classList.contains('visible')) {
+                        positionHoverPreview(e);
+                    }
+                });
+
+                card.addEventListener('click', (e) => {
+                    if (selectMode) {
+                        toggleSelection(img.id);
+                        return;
+                    }
+                    if (e.target.closest('.image-name') || e.target.closest('.image-category-tag')) {
+                        return;
+                    }
+                    copyImageToClipboard(img.src);
+                });
+            });
+
+            document.querySelectorAll('.image-name').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    if (selectMode) return;
+                    e.stopPropagation();
+                    makeEditable(el);
+                });
+            });
+
+            document.querySelectorAll('.image-category-tag').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    if (selectMode) return;
+                    e.stopPropagation();
+                    openCategoryPicker(el.dataset.id);
+                });
+            });
+        }
+
+        function openCategoryPicker(imageId) {
+            pendingImageId = imageId;
+            const items = categories.map(cat => `
+                <div class="category-picker-item" data-cat-id="${cat.id}">
+                    <span class="picker-icon">${cat.icon || '📁'}</span>
+                    <span>${cat.name}</span>
+                </div>
+            `).join('');
+            
+            categoryPickerList.innerHTML = items;
+            categoryPickerOverlay.classList.add('active');
+
+            categoryPickerList.querySelectorAll('.category-picker-item').forEach(item => {
+                item.addEventListener('click', async () => {
+                    const img = images.find(i => i.id === pendingImageId);
+                    if (img) {
+                        img.category = item.dataset.catId;
+                        const tx = db.transaction(STORE_META, 'readwrite');
+                        const store = tx.objectStore(STORE_META);
+                        store.put({
+                            id: img.id, name: img.name, category: img.category,
+                            size: img.size, date: img.date, type: img.type
+                        });
+                        await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+                        renderGallery();
+                        updateCounts();
+                        showToast('已移动分类');
+                    }
+                    closeCategoryPicker();
+                });
+            });
+        }
+
+        function closeCategoryPicker() {
+            categoryPickerOverlay.classList.remove('active');
+            pendingImageId = null;
+        }
+
+        function showHoverPreview(src, e) {
+            const img = hoverPreview.querySelector('img');
+            img.src = src;
+            hoverPreview.classList.add('visible');
+            positionHoverPreview(e);
+        }
+
+        function hideHoverPreview() {
+            hoverPreview.classList.remove('visible');
+        }
+
+        function positionHoverPreview(e) {
+            const x = e.clientX + 20;
+            const y = e.clientY + 20;
+            const rect = hoverPreview.getBoundingClientRect();
+            
+            let left = x;
+            let top = y;
+            
+            if (left + rect.width > window.innerWidth) {
+                left = e.clientX - rect.width - 20;
+            }
+            if (top + rect.height > window.innerHeight) {
+                top = e.clientY - rect.height - 20;
+            }
+            
+            hoverPreview.style.left = left + 'px';
+            hoverPreview.style.top = top + 'px';
+        }
+
+        function makeEditable(el) {
+            el.contentEditable = true;
+            el.focus();
+            
+            const range = document.createRange();
+            range.selectNodeContents(el);
+            const sel = window.getSelection();
+            sel.removeAllRanges();
+            sel.addRange(range);
+
+            async function save() {
+                el.contentEditable = false;
+                const newName = el.textContent.trim();
+                const img = images.find(i => i.id === el.dataset.id);
+                if (img && newName && newName !== img.name) {
+                    img.name = newName;
+                    const tx = db.transaction(STORE_META, 'readwrite');
+                    const store = tx.objectStore(STORE_META);
+                    store.put({
+                        id: img.id, name: img.name, category: img.category,
+                        size: img.size, date: img.date, type: img.type
+                    });
+                    await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+                    showToast('已重命名');
+                } else {
+                    el.textContent = img.name;
+                }
+            }
+
+            el.addEventListener('blur', save, { once: true });
+            el.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    el.blur();
+                }
+                if (e.key === 'Escape') {
+                    el.textContent = images.find(i => i.id === el.dataset.id)?.name || '';
+                    el.blur();
+                }
+            });
+        }
+
+        function toggleSelectMode() {
+            selectMode = !selectMode;
+            selectedImages.clear();
+            updateSelectionBar();
+            document.getElementById('selectModeBtn').textContent = selectMode ? '退出选择' : '批量选择';
+            document.getElementById('selectModeBtn').classList.toggle('primary', selectMode);
+            renderGallery();
+        }
+
+        function toggleSelection(id) {
+            if (selectedImages.has(id)) {
+                selectedImages.delete(id);
+            } else {
+                selectedImages.add(id);
+            }
+            renderGallery();
+            updateSelectionBar();
+        }
+
+        function updateSelectionBar() {
+            const count = selectedImages.size;
+            document.getElementById('selectionCount').textContent = count;
+            if (count > 0) {
+                selectionBar.classList.add('show');
+            } else {
+                selectionBar.classList.remove('show');
+            }
+        }
+
+        function batchMove() {
+            if (selectedImages.size === 0) return;
+            
+            const items = categories.map(cat => `
+                <div class="category-picker-item" data-cat-id="${cat.id}">
+                    <span class="picker-icon">${cat.icon || '📁'}</span>
+                    <span>${cat.name}</span>
+                </div>
+            `).join('');
+            
+            categoryPickerList.innerHTML = items;
+            categoryPickerOverlay.classList.add('active');
+
+            categoryPickerList.querySelectorAll('.category-picker-item').forEach(item => {
+                item.addEventListener('click', async () => {
+                    const tx = db.transaction(STORE_META, 'readwrite');
+                    const store = tx.objectStore(STORE_META);
+                    selectedImages.forEach(id => {
+                        const img = images.find(i => i.id === id);
+                        if (img) {
+                            img.category = item.dataset.catId;
+                            store.put({
+                                id: img.id, name: img.name, category: img.category,
+                                size: img.size, date: img.date, type: img.type
+                            });
+                        }
+                    });
+                    await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+                    selectedImages.clear();
+                    updateSelectionBar();
+                    renderGallery();
+                    updateCounts();
+                    showToast('已批量移动');
+                    closeCategoryPicker();
+                });
+            });
+        }
+
+        async function batchDelete() {
+            if (selectedImages.size === 0) return;
+            if (!confirm(`确定要删除选中的 ${selectedImages.size} 张图片吗？`)) return;
+            
+            for (const id of selectedImages) {
+                await deleteImage(id);
+                const img = images.find(i => i.id === id);
+                if (img) URL.revokeObjectURL(img.src);
+            }
+            
+            images = images.filter(img => !selectedImages.has(img.id));
+            selectedImages.clear();
+            updateSelectionBar();
+            renderGallery();
+            updateCounts();
+            showToast('已删除选中图片');
+        }
+
+        function updateCounts() {
+            renderCategories();
+        }
+
+        function setupEventListeners() {
+            uploadArea.addEventListener('click', () => fileInput.click());
+            fileInput.addEventListener('change', (e) => handleFiles(e.target.files));
+
+            uploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                uploadArea.classList.add('drag-over');
+            });
+
+            uploadArea.addEventListener('dragleave', () => {
+                uploadArea.classList.remove('drag-over');
+            });
+
+            uploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                uploadArea.classList.remove('drag-over');
+                handleFiles(e.dataTransfer.files);
+            });
+
+            searchInput.addEventListener('input', (e) => {
+                searchQuery = e.target.value.trim();
+                renderGallery();
+            });
+
+            document.getElementById('selectModeBtn').addEventListener('click', toggleSelectMode);
+            document.getElementById('uploadBtn').addEventListener('click', () => fileInput.click());
+            document.getElementById('batchMoveBtn').addEventListener('click', batchMove);
+            document.getElementById('batchDeleteBtn').addEventListener('click', batchDelete);
+
+            document.getElementById('batchCancelBtn').addEventListener('click', () => {
+                selectMode = false;
+                selectedImages.clear();
+                updateSelectionBar();
+                document.getElementById('selectModeBtn').textContent = '批量选择';
+                document.getElementById('selectModeBtn').classList.remove('primary');
+                renderGallery();
+            });
+
+            document.getElementById('addCategoryBtn').addEventListener('click', () => {
+                editingCategory = null;
+                document.getElementById('categoryModalTitle').textContent = '新建分类';
+                document.getElementById('categoryNameInput').value = '';
+                categoryModal.classList.add('active');
+            });
+
+            document.getElementById('categoryModalCancel').addEventListener('click', () => {
+                categoryModal.classList.remove('active');
+            });
+
+            document.getElementById('categoryModalConfirm').addEventListener('click', async () => {
+                const name = document.getElementById('categoryNameInput').value.trim();
+                if (!name) {
+                    showToast('请输入分类名称', '⚠');
+                    return;
+                }
+
+                if (editingCategory) {
+                    const cat = categories.find(c => c.id === editingCategory);
+                    if (cat) cat.name = name;
+                    showToast('分类已重命名');
+                } else {
+                    categories.push({
+                        id: generateId(),
+                        name: name,
+                        icon: '📁'
+                    });
+                    showToast('分类已创建');
+                }
+
+                saveCategories();
+                renderCategories();
+                categoryModal.classList.remove('active');
+            });
+
+            document.getElementById('deleteModalCancel').addEventListener('click', () => {
+                deleteModal.classList.remove('active');
+            });
+
+            document.getElementById('deleteModalConfirm').addEventListener('click', async () => {
+                if (!editingCategory || editingCategory === 'uncategorized') {
+                    showToast('无法删除未分类', '⚠');
+                    deleteModal.classList.remove('active');
+                    return;
+                }
+
+                images.forEach(img => {
+                    if (img.category === editingCategory) {
+                        img.category = 'uncategorized';
+                    }
+                });
+
+                const tx = db.transaction(STORE_META, 'readwrite');
+                const store = tx.objectStore(STORE_META);
+                images.forEach(img => {
+                    store.put({
+                        id: img.id, name: img.name, category: img.category,
+                        size: img.size, date: img.date, type: img.type
+                    });
+                });
+                await new Promise((res, rej) => { tx.oncomplete = res; tx.onerror = rej; });
+
+                categories = categories.filter(c => c.id !== editingCategory);
+                saveCategories();
+                renderCategories();
+                updateCounts();
+                deleteModal.classList.remove('active');
+                showToast('分类已删除');
+            });
+
+            document.getElementById('categoryPickerCancel').addEventListener('click', closeCategoryPicker);
+        }
+
+        window.addEventListener('DOMContentLoaded', init);
+    </script>
+</body>
+</html>
